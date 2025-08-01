@@ -470,6 +470,14 @@ const AIDiagnostics = () => {
             <>
               <FaInfoCircle /> {apiStatus.message} Falling back to mock
               responses.
+              <br />
+              <small style={{ marginTop: "8px", display: "block" }}>
+                To enable real AI responses, create a <code>.env</code> file in the client directory with:
+                <br />
+                <code>VITE_GEMINI_API_KEY=your_api_key_here</code>
+                <br />
+                Get your API key from: <a href="https://makersuite.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>
+              </small>
             </>
           )}
         </ApiAlert>

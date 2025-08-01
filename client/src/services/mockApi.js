@@ -2802,6 +2802,7 @@ Include 2-4 potential diagnoses, with varying confidence levels, ordered by conf
             "Using Gemini API for medical chat with key:",
             apiKey.substring(0, 5) + "..." + apiKey.substring(apiKey.length - 5)
           );
+          console.log("Using Gemini 2.0 Flash model for optimal performance");
 
           // Format conversation history in the way Gemini expects
           const formattedMessages = [];
@@ -2861,9 +2862,21 @@ Include 2-4 potential diagnoses, with varying confidence levels, ordered by conf
           if (!response.ok) {
             const errorText = await response.text();
             console.error("Gemini API error response:", errorText);
-            throw new Error(
-              `Gemini API error: ${response.status} ${response.statusText}`
-            );
+            console.error("Response status:", response.status, response.statusText);
+            
+            // Provide more specific error messages
+            let errorMessage = `Gemini API error: ${response.status} ${response.statusText}`;
+            if (response.status === 400) {
+              errorMessage += " - Check your API key and request format";
+            } else if (response.status === 401) {
+              errorMessage += " - Invalid API key";
+            } else if (response.status === 403) {
+              errorMessage += " - API key doesn't have permission for this model";
+            } else if (response.status === 429) {
+              errorMessage += " - Rate limit exceeded";
+            }
+            
+            throw new Error(errorMessage);
           }
 
           const data = await response.json();
@@ -2972,9 +2985,21 @@ Include 2-4 potential diagnoses, with varying confidence levels, ordered by conf
       if (!response.ok) {
         const errorText = await response.text();
         console.error("Gemini API error response:", errorText);
-        throw new Error(
-          `Gemini API error: ${response.status} ${response.statusText}`
-        );
+        console.error("Response status:", response.status, response.statusText);
+        
+        // Provide more specific error messages
+        let errorMessage = `Gemini API error: ${response.status} ${response.statusText}`;
+        if (response.status === 400) {
+          errorMessage += " - Check your API key and request format";
+        } else if (response.status === 401) {
+          errorMessage += " - Invalid API key";
+        } else if (response.status === 403) {
+          errorMessage += " - API key doesn't have permission for this model";
+        } else if (response.status === 429) {
+          errorMessage += " - Rate limit exceeded";
+        }
+        
+        throw new Error(errorMessage);
       }
 
       const data = await response.json();
