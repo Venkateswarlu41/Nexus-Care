@@ -2831,7 +2831,7 @@ Include 2-4 potential diagnoses, with varying confidence levels, ordered by conf
 
           // Make API request with conversation history
           const GEMINI_API_URL =
-            "https://generativelanguage.googleapis.com/v1/models/gemini-1.5-pro:generateContent";
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
           const url = `${GEMINI_API_URL}?key=${apiKey}`;
 
           const requestBody = {
@@ -2839,6 +2839,8 @@ Include 2-4 potential diagnoses, with varying confidence levels, ordered by conf
             generationConfig: {
               temperature: 0.7,
               maxOutputTokens: 1024,
+              topP: 0.8,
+              topK: 40,
             },
           };
 
@@ -2940,7 +2942,7 @@ Include 2-4 potential diagnoses, with varying confidence levels, ordered by conf
 
       // Make API request with conversation history
       const GEMINI_API_URL =
-        "https://generativelanguage.googleapis.com/v1/models/gemini-1.5-pro:generateContent";
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
       const url = `${GEMINI_API_URL}?key=${apiKey}`;
 
       const requestBody = {
@@ -2948,6 +2950,8 @@ Include 2-4 potential diagnoses, with varying confidence levels, ordered by conf
         generationConfig: {
           temperature: 0.7,
           maxOutputTokens: 1024,
+          topP: 0.8,
+          topK: 40,
         },
       };
 
